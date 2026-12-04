@@ -6,11 +6,11 @@ Subnetted 192.168.1.0/24 into four /26 VLANs with router-on-a-stick inter-VLAN r
 
 ## Topology
 
-<img width="1920" height="1200" alt="Screenshot 2026-12-03 195423" src="https://github.com/user-attachments/assets/d22e76d7-da8a-4fc1-842f-013609a137f8" />
+<img width="1920" height="1140" alt="Screenshot 2026-12-04 080603" src="https://github.com/user-attachments/assets/58c8ff71-7f0e-4928-8aae-3d93952f7d44" />
 
-- 1 router (`R1`), 2 switches (`SW1`, `SW2`), 4 end hosts per VLAN
+
+- 1 router (`R1`), 1 switches (`SW1`), 4 end hosts per VLAN
 - `R1` connects to `SW1` over an 802.1Q trunk
-- `SW1` and `SW2` are joined by a 2-link EtherChannel (`Po1`)
 
 ## Addressing Plan
 
@@ -68,24 +68,20 @@ default-router 192.168.1.193
 |----------------------------|-----------------------------------|--------|
 | VLANs created              | `show vlan brief`                 | Pass   |
 | Trunk active               | `show interfaces trunk`           | Pass   |
-| EtherChannel bundled       | `show etherchannel summary`       | Pass   |
 | DHCP leases issued         | `show ip dhcp binding`            | Pass   |
 | Inter-VLAN ping            | PC (VLAN 10) to PC (VLAN 20)      | Pass   |
-| Redundancy (link failure)  | Shut one port-channel member link | [Result] |
-
-Screenshots are in [`/screenshots`](screenshots/).
 
 ## What I Learned
 
 - How subnet boundaries map to VLANs and gateways
 - How subinterfaces and 802.1Q tags allow one router link to serve multiple VLANs
-- [A real issue you hit and fixed, e.g., "Hosts in VLAN 30 failed to get an IP because the trunk did not allow the VLAN."]
+- Hosts in vlan 1 could not receive IP addresses from DHCP server because the port connected to the pc was not configured in the right Vlan on the Office-SW1.After placement pc received ip address. 
 
 ## Possible Improvements
-
+- Add redundancy switch and router 
 - Add Rapid PVST+ and set the root bridge deliberately
 - Add HSRP for gateway redundancy
 - Add ACLs to restrict traffic between VLANs
+  
 
-## Files
 
