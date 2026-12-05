@@ -1,4 +1,4 @@
-# VLAN Segmentation & Redundancy Lab (Cisco Packet Tracer)
+# VLAN Segmentation Lab (Cisco Packet Tracer)
 
 Subnetted 192.168.1.0/24 into four /26 VLANs with router-on-a-stick inter-VLAN routing and a DHCP pool per VLAN . Connectivity was verified with ICMP tests across all VLANs.
 
